@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DreamBrew redesign concept (not the official site)</title>
+  <meta name="description" content="A website redesign concept for DreamBrew. Not the official DreamBrew site and not a shop.">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#C32E63">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=x9">
+  <link rel="stylesheet" href="css/expressive.css?v=x9">
+  <link rel="preload" as="image" href="assets/can-purpose.png?v=4">
+  <link rel="preload" as="image" href="assets/can-focus.png?v=4">
+  <script src="js/boot.js?v=x9"></script>
+  <script src="js/main.js?v=x9" defer></script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.6 1.6-6.7L2.5 9.4l6.9-.6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.6 8.2 9 9-5.4.8-8.2 3.6-9 9-.8-5.4-3.6-8.2-9-9 5.4-.8 8.2-3.6 9-9z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20.5" r="1.2"/><circle cx="18.5" cy="20.5" r="1.2"/><path d="M2 3h3l2.6 12.6a2 2 0 0 0 2 1.4h8.6a2 2 0 0 0 2-1.5L22 7.5H6"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1.5a8 8 0 0 1 16 0V21"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M22 9l-6 6M16 9l6 6"/></g></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v12H1zM14 8h4l4 4v4h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></g></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18.5 1.5v4.3h-4.3M5.5 22.5v-4.3h4.3"/></g></symbol>
+</svg>
+
+<!-- Intro curtain (CSS-driven, ~1.5s, skipped on repeat visits and for reduced motion) -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark"><img src="assets/big-can.png" alt=""></div>
+  <p class="intro-line"><span>Great coffee that funds dreams</span></p>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Concept label: this page is a design pitch, not DreamBrew's own site -->
+<div class="concept-bar" role="note">
+  <span><b>Design concept</b> · Not the official DreamBrew website and not a shop.</span>
+  <a href="https://dreambrew.com/" rel="noopener noreferrer">Visit the real DreamBrew</a>
+</div>
+
+<div class="announce" role="region" aria-label="Offers">
+  <div class="announce-track">
+    <span>Free delivery over £30</span><svg class="ic"><use href="#i-heart"/></svg>
+    <span>Subscribe &amp; save up to 20%</span><svg class="ic"><use href="#i-heart"/></svg>
+    <span class="dup" aria-hidden="true">Free delivery over £30</span><svg class="ic dup" aria-hidden="true"><use href="#i-heart"/></svg>
+    <span class="dup" aria-hidden="true">Subscribe &amp; save up to 20%</span><svg class="ic dup" aria-hidden="true"><use href="#i-heart"/></svg>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="DreamBrew home">
+      <img src="assets/big-can.png" alt="DreamBrew" width="4096" height="1928">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#dreams">Dreams funded</a>
+      <a href="#story">Our why</a>
+      <a href="#shop">Shop</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="pill-link" href="https://dreambrew.com/pages/wholesale-form" rel="noopener">Stock DreamBrew</a>
+      <a class="icon-link" href="#" data-demo="account" aria-label="Account"><svg><use href="#i-user"/></svg><span>Account</span></a>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open basket, 0 items">
+        <svg><use href="#i-cart"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO: pinned; scrolling pushes the camera in, cans break apart, the sun floods the screen -->
+<section class="hero x-hero" id="top">
+  <div class="hero-sticky">
+    <div class="hero-sky" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    </div>
+    <p class="hero-ghost" aria-hidden="true">dream</p>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="badge" data-hero="badge">
+          <svg class="ic"><use href="#i-heart"/></svg>
+          <span><span data-count="640" data-prefix="£" data-suffix="K+">£640K+</span> given away</span>
+        </p>
+        <h1 class="hero-title split" data-hero="title" data-chars>
+          <span class="ln"><span>Great coffee</span></span>
+          <span class="ln"><span>that <span class="pink">funds</span></span></span>
+          <span class="ln ln-pink"><span>dreams
+            <svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16 C 60 4, 120 22, 180 10 S 270 6, 296 14"/></svg>
+          </span></span>
+        </h1>
+        <p class="hero-sub" data-hero="sub">10% of profits from every can goes to fund someone's dream. Every sip you take helps a real person build something they love.</p>
+        <ul class="ticks" data-hero="ticks">
+          <li><span class="tick"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Great taste</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Funds dreams</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>From £1.67 a can</li>
+        </ul>
+        <div class="hero-ctas" data-hero="cta">
+          <a class="btn btn-primary magnetic" href="#shop" data-cursor="Shop"><span>Order now</span><svg class="ic-arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#dreams"><span class="play-dot" aria-hidden="true"></span><span>Watch the dreams</span></a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="sun" data-depth="0.3"></div>
+        <div class="rays" data-depth="0.2"></div>
+        <div class="can-wrap can-a" data-depth="0.9"><div class="can-scroll"><img class="can" src="assets/can-purpose.png?v=4" alt=""></div></div>
+        <div class="can-wrap can-b" data-depth="1.4"><div class="can-scroll"><img class="can" src="assets/can-focus.png?v=4" alt=""></div></div>
+        <div class="spark s1" data-depth="2"><svg><use href="#i-sparkle"/></svg></div>
+        <div class="spark s2" data-depth="1.6"><svg><use href="#i-sparkle"/></svg></div>
+        <div class="spark s3" data-depth="2.4"><svg><use href="#i-sparkle"/></svg></div>
+        <div class="ice i1"></div>
+        <div class="ice i2"></div>
+        <div class="seal" data-depth="1.1">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="sealPath" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+            <circle cx="60" cy="60" r="58" class="seal-bg"/>
+            <text><textPath href="#sealPath" textLength="272" lengthAdjust="spacing">FUNDS DREAMS • 10% OF PROFITS • </textPath></text>
+          </svg>
+          <svg class="seal-heart"><use href="#i-heart"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="flood" aria-hidden="true"></div>
+    <a class="scroll-cue" href="#dreams" aria-label="Scroll to dreams we've funded"><span></span></a>
+  </div>
+</section>
+
+<!-- DREAMS: vertical scroll drives a horizontal reel -->
+<section class="dreams x-dreams" id="dreams">
+  <div class="dreams-pin">
+    <div class="dreams-sticky">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" data-reveal="chars">
+            <span class="ln"><span>Meet some dreams</span></span>
+            <span class="ln ln-pink"><span>we've funded</span></span>
+          </h2>
+          <p class="lede" data-reveal>Real people, real backing. <span class="big-num"><span data-count="71" data-suffix="M+">71M+</span></span> plays and counting. Hover a story to watch, tap for sound.</p>
+        </div>
+      </div>
+
+      <div class="reels-wrap">
+        <div class="reels" id="reels" tabindex="0" aria-label="Funded dream stories">
+          <article class="reel" data-reveal="right" data-src="assets/reel-cafe.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-cafe.jpg"></video>
+            <span class="plays">▶ 5.7M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>Handed the keys to her own café</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-freddie.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-freddie.jpg"></video>
+            <span class="plays">▶ 10.3M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>£10k backing and a Will Smith intro</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-tip301.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-tip301.jpg"></video>
+            <span class="plays">▶ 5.2M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>A £301 tip for his restaurant dream</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-daisy.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-daisy.jpg"></video>
+            <span class="plays">▶ 19.5M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>Daisy's shoe brand, funded and flying</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-bigtip.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-bigtip.jpg"></video>
+            <span class="plays">▶ 3.3M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>A big tip towards her £300K dream</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-farm.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-farm.jpg"></video>
+            <span class="plays">▶ 3.8M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>He asked for a farm. Simon funded it.</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-hired.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-hired.jpg"></video>
+            <span class="plays">▶ 22.7M plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>Hired on the spot to model for DreamBrew</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <article class="reel" data-reveal="right" data-src="assets/reel-chance.mp4" data-cursor="Play">
+            <video muted loop playsinline preload="none" poster="assets/reel-chance.jpg"></video>
+            <span class="plays">▶ 958K plays</span>
+            <button class="sound" type="button" aria-label="Play with sound"><svg class="off"><use href="#i-sound-off"/></svg><svg class="on"><use href="#i-sound-on"/></svg></button>
+            <div class="reel-meta"><h3>Given his acting break on the spot</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hint">Tap for sound</span></div>
+          </article>
+          <div class="reel-end" aria-hidden="true"><span>Your dream<br><b>could be next</b></span></div>
+        </div>
+      </div>
+
+      <div class="container reels-controls" data-reveal>
+        <button class="round-btn" type="button" id="reelsPrev" aria-label="Previous stories"><svg class="flip-x"><use href="#i-arrow"/></svg></button>
+        <div class="reels-progress" aria-hidden="true"><span id="reelsBar"></span></div>
+        <button class="round-btn" type="button" id="reelsNext" aria-label="Next stories"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tape ribbons -->
+<section class="marquee" aria-label="What we stand for">
+  <div class="marquee-row" data-dir="left">
+    <div class="marquee-track">
+      <span><svg class="ic"><use href="#i-heart"/></svg>Funding dreams</span>
+      <span><svg class="ic"><use href="#i-star"/></svg>Every can counts</span>
+      <span><svg class="ic"><use href="#i-bolt"/></svg>Drink one, back one</span>
+      <span><svg class="ic"><use href="#i-ring"/></svg>No gatekeepers</span>
+      <span><svg class="ic"><use href="#i-heart"/></svg>Fuel with purpose</span>
+    </div>
+  </div>
+  <div class="marquee-row alt" data-dir="right" aria-hidden="true">
+    <div class="marquee-track">
+      <span><svg class="ic"><use href="#i-sparkle"/></svg>Café-grade Robusta</span>
+      <span><svg class="ic"><use href="#i-sparkle"/></svg>Whole milk, smooth &amp; creamy</span>
+      <span><svg class="ic"><use href="#i-sparkle"/></svg>Fridge-ready</span>
+      <span><svg class="ic"><use href="#i-sparkle"/></svg>10% of profits to dreamers</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY: cards fan out, get crossed out, then flip to funded -->
+<section class="story x-story" id="story">
+  <div class="story-track">
+    <div class="story-stage">
+      <div class="story-heads">
+        <h2 class="story-h story-a">
+          <span class="pink"><span class="w">Dreams</span> <span class="w">don't</span> <span class="w">fail.</span></span>
+          <span class="brown"><span class="w">People</span> <span class="w">just</span> <span class="w">don't</span> <span class="w">get</span> <span class="w">the</span> <span class="w">chance.</span></span>
+        </h2>
+        <h2 class="story-h story-b">
+          <span class="brown">Your coffee can do</span>
+          <span class="pink">something bigger.</span>
+        </h2>
+      </div>
+
+      <div class="story-cards">
+        <figure class="flip">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="assets/why-1.jpg" alt="A dreamer stuck at a laptop late at night" loading="lazy">
+              <span class="xmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6 6l12 12"/><path pathLength="1" d="M18 6L6 18"/></svg></span>
+              <figcaption>No access</figcaption>
+            </div>
+            <div class="face back">
+              <img src="assets/why-still-1.jpg" alt="Simon surprising a dreamer with £15,000" loading="lazy">
+              <figcaption><svg class="ic"><use href="#i-heart"/></svg>£15,000 surprise</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="flip">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="assets/why-2.jpg" alt="A defeated dreamer who never got the chance" loading="lazy">
+              <span class="xmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6 6l12 12"/><path pathLength="1" d="M18 6L6 18"/></svg></span>
+              <figcaption>No belief</figcaption>
+            </div>
+            <div class="face back">
+              <img src="assets/why-still-2.jpg" alt="She almost gave up, then Simon backed her café" loading="lazy">
+              <figcaption><svg class="ic"><use href="#i-heart"/></svg>Her café, backed</figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="flip">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="assets/why-3.jpg" alt="A dreamer stuck scrolling on the sofa" loading="lazy">
+              <span class="xmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6 6l12 12"/><path pathLength="1" d="M18 6L6 18"/></svg></span>
+              <figcaption>No support</figcaption>
+            </div>
+            <div class="face back">
+              <img src="assets/why-still-3.jpg" alt="Funded on the spot, confetti flying" loading="lazy">
+              <figcaption><svg class="ic"><use href="#i-heart"/></svg>Funded on the spot</figcaption>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="story-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <div class="container x-story-copy">
+    <p class="pull" data-reveal="chars"><span class="ln"><span>Not because they lack talent.</span></span><span class="ln ln-pink"><span>Because they lack access, belief, or support.</span></span></p>
+    <div class="story-text" data-stagger>
+      <p data-reveal>Every day, millions of people carry dreams in their heads. A business they want to start. A skill they want to turn into a living. A life they want to build on their own terms. Most never get past the idea stage.</p>
+      <p data-reveal>DreamBrew is a smooth, café-quality iced coffee you can grab in seconds and drink anywhere. So that's the reason why. For every coffee drinker out there, our hope is we can help you build, while helping others build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IRIS: a small card opens to fill the screen with the can film -->
+<section class="iris" aria-label="Scan the can and submit your dream">
+  <div class="iris-pin">
+    <div class="iris-sticky">
+      <div class="iris-window">
+        <video src="assets/can-hero.mp4" poster="assets/can-hero-poster.jpg" muted loop playsinline preload="none" aria-label="A DreamBrew can turning, close up"></video>
+      </div>
+      <p class="iris-word iris-l" aria-hidden="true">Scan the can.</p>
+      <p class="iris-word iris-r" aria-hidden="true">Submit your dream.</p>
+      <div class="iris-copy">
+        <p class="eyebrow">On the back of every can</p>
+        <p>There's a QR code where you can submit your dream for a chance for us to help make it happen.</p>
+        <a class="btn btn-primary magnetic" href="#shop" data-cursor="Shop"><span>Start chasing your dream</span><svg class="ic-arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO: giant type scrubbed sideways by scroll -->
+<section class="manifesto" aria-label="Drink one, back one. No gatekeepers. Fuel with purpose.">
+  <p class="mf-row mf-solid" data-speed="-0.45" aria-hidden="true"><span>Drink one ✦ Back one ✦ Drink one ✦ Back one ✦ Drink one ✦ Back one ✦</span></p>
+  <p class="mf-row mf-outline" data-speed="0.35" aria-hidden="true"><span>No gatekeepers ✦ Fuel with purpose ✦ No gatekeepers ✦ Fuel with purpose ✦</span></p>
+  <p class="mf-row mf-pink" data-speed="-0.3" aria-hidden="true"><span>Every can counts ✦ Every can counts ✦ Every can counts ✦ Every can counts ✦</span></p>
+</section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="container shop-grid">
+    <div class="shop-stage" id="shopStage" data-edition="purpose" data-reveal="scale" data-cursor="Tilt">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="shop-cans">
+        <img class="shop-can is-active" data-can="purpose" src="assets/can-purpose.png?v=4" alt="DreamBrew Purpose Coffee can">
+        <img class="shop-can" data-can="focus" src="assets/can-focus.png?v=4" alt="DreamBrew Focus Coffee can">
+      </div>
+      <div class="sticker" aria-hidden="true"><span>Save<br><b>20%</b></span></div>
+      <div class="shadow" aria-hidden="true"></div>
+      <p class="shop-ghost" aria-hidden="true" id="shopGhost">Purpose</p>
+    </div>
+
+    <div class="shop-panel" data-stagger>
+      <p class="eyebrow" data-reveal>Subscribe &amp; save up to 20%</p>
+      <div class="seg" role="radiogroup" aria-label="Select edition" data-reveal>
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-edition="purpose">Purpose Coffee</button>
+        <button type="button" role="radio" aria-checked="false" data-edition="focus">Focus Coffee</button>
+      </div>
+
+      <div class="edition" aria-live="polite" data-reveal>
+        <h2 class="edition-name" id="editionName">Purpose Coffee</h2>
+        <p class="edition-desc" id="editionDesc">Smooth, milky, lightly sweet. Your go-to café latte.</p>
+        <ul class="facts" id="editionFacts">
+          <li>250ml</li><li>125mg caffeine</li><li>Robusta + whole milk</li>
+        </ul>
+        <button class="text-btn" type="button" id="nutriBtn">View nutrition label</button>
+      </div>
+
+      <fieldset class="stacks" data-reveal>
+        <legend>Choose your stack</legend>
+        <label class="stack">
+          <input type="radio" name="stack" value="starter" data-price="24.99" data-name="Starter Stack">
+          <span class="stack-body">
+            <span class="stack-tag">Subscribe &amp; save 15%</span>
+            <span class="stack-title">Starter Stack · 12 cans</span>
+            <span class="stack-note">A taster of the dream</span>
+          </span>
+          <span class="stack-price"><b>£24.99</b><small>£2.08/can</small></span>
+          <span class="radio-dot" aria-hidden="true"></span>
+        </label>
+        <label class="stack">
+          <input type="radio" name="stack" value="dream" data-price="44.98" data-name="Dream Stack" checked>
+          <span class="stack-body">
+            <span class="stack-tag tag-yellow">Free delivery</span>
+            <span class="stack-title">Dream Stack · 24 cans · one-off</span>
+            <span class="stack-note">10% off vs 2 Starter Stacks · Free delivery</span>
+          </span>
+          <span class="stack-price"><s>£49.98</s><b>£44.98</b><small>£1.87/can</small></span>
+          <span class="radio-dot" aria-hidden="true"></span>
+        </label>
+        <label class="stack stack-best">
+          <input type="radio" name="stack" value="dream-sub" data-price="39.98" data-name="Dream Stack subscription">
+          <span class="stack-body">
+            <span class="stack-tag tag-pink">Best offer</span>
+            <span class="stack-title">Dream Stack · subscribe &amp; save</span>
+            <span class="stack-note">20% off your first box, then 15% off every 4 weeks · Free delivery</span>
+          </span>
+          <span class="stack-price"><s>£49.98</s><b>£39.98</b><small>£1.67/can</small></span>
+          <span class="radio-dot" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+
+      <button class="btn btn-primary btn-xl add-btn magnetic" type="button" id="addBtn" data-reveal>
+        <span class="add-label">Add to basket · <span id="addPrice">£44.98</span></span>
+        <span class="add-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Added</span>
+      </button>
+      <p class="fine" data-reveal>Free delivery on orders over £30. Your purchase gives back: a minimum of 10% of profits helps fund people's dreams.</p>
+      <p class="demo-note" data-reveal>Concept preview: the basket is a demo and no orders are taken here.</p>
+      <ul class="perks" data-reveal>
+        <li><svg class="ic"><use href="#i-heart"/></svg>Funds real dreams</li>
+        <li><svg class="ic"><use href="#i-truck"/></svg>Fast shipping</li>
+        <li><svg class="ic"><use href="#i-cycle"/></svg>Cancel anytime</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL: pinned, one giant word at a time -->
+<section class="ritual x-ritual" aria-label="Chill, pop, sip, fund">
+  <div class="ritual-pin">
+    <div class="ritual-sticky">
+      <div class="container ritual-grid">
+        <ol class="ritual-words">
+          <li class="is-active" data-step="0">Chill.</li>
+          <li data-step="1">Pop.</li>
+          <li data-step="2">Sip.</li>
+          <li data-step="3" class="pink">Fund.</li>
+        </ol>
+        <div class="ritual-card">
+          <img class="ritual-can" src="assets/can-purpose.png?v=4" alt="" aria-hidden="true">
+          <div class="ritual-captions">
+            <div class="rc is-active" data-step="0">
+              <span class="step-ic"><svg viewBox="0 0 48 48"><path pathLength="1" d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path pathLength="1" d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg></span>
+              <p><b>Chill</b>Pop one in the fridge</p>
+            </div>
+            <div class="rc" data-step="1">
+              <span class="step-ic"><svg viewBox="0 0 48 48"><path pathLength="1" d="M14 10h20v30a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/><path pathLength="1" d="M20 4h8a3 3 0 0 1 0 6h-8a3 3 0 0 1 0-6z"/></svg></span>
+              <p><b>Pop</b>Crack the ring pull</p>
+            </div>
+            <div class="rc" data-step="2">
+              <span class="step-ic"><svg viewBox="0 0 48 48"><path pathLength="1" d="M12 14h22l-3 28H15z"/><path pathLength="1" d="M34 18h3a5 5 0 0 1 0 10h-4"/><path pathLength="1" d="M19 4c-2 3 2 4 0 7M26 4c-2 3 2 4 0 7"/></svg></span>
+              <p><b>Sip</b>Café-grade in 5 seconds</p>
+            </div>
+            <div class="rc" data-step="3">
+              <span class="step-ic"><svg viewBox="0 0 48 48"><path pathLength="1" d="M24 41s-15-9-18.5-18C3.2 16.4 7.2 9 14.6 9c4.1 0 7 2.1 9.4 5.8C26.4 11.1 29.3 9 33.4 9c7.4 0 11.4 7.4 9.1 14C39 32 24 41 24 41z"/></svg></span>
+              <p><b>Fund</b>10% to fund real dreams</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASTE -->
+<section class="taste-sec">
+  <div class="container">
+    <div class="taste">
+      <div class="taste-media" data-reveal="mask" data-cursor="Taste">
+        <img src="assets/frame-taste.jpg" alt="DreamBrew being poured over ice, with customer quotes: tastes awesome, creamy real coffee taste" loading="lazy">
+      </div>
+      <div class="taste-copy" data-stagger>
+        <p class="eyebrow" data-reveal>Tastes like</p>
+        <h2 class="h2" data-reveal="chars"><span class="ln"><span>Cold. Creamy.</span></span><span class="ln ln-pink"><span>Consistent.</span></span></h2>
+        <p class="lede" data-reveal>Real Robusta coffee and whole milk, the same smooth café latte every single can.</p>
+        <ul class="traits">
+          <li data-reveal><span class="trait-ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span>Cold</li>
+          <li data-reveal><span class="trait-ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 11a5 5 0 0 1 10 0M6 11h12l-6 11z"/></svg></span>Creamy</li>
+          <li data-reveal><span class="trait-ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6M17.7 3v3.6h-3.6M6.3 21v-3.6h3.6"/></svg></span>Consistent</li>
+        </ul>
+        <blockquote data-reveal>“I've always been hesitant about canned coffee. This tastes unreal!”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<section class="gallery" aria-label="DreamBrew in pictures">
+  <div class="gallery-track">
+    <img src="assets/pdp-5.jpg" alt="Great coffee that funds dreams" loading="lazy">
+    <img src="assets/pdp-6.jpg" alt="Chill, pop, sip, fund" loading="lazy">
+    <img src="assets/pdp-7.jpg" alt="£640K+ given away to fund dreams" loading="lazy">
+    <img src="assets/pdp-2.jpg" alt="Get entered into the Dream Fund" loading="lazy">
+    <img src="assets/pdp-3.jpg" alt="Coffee with purpose, benefits" loading="lazy">
+    <img src="assets/pdp-4.jpg" alt="A recipe you can trust" loading="lazy">
+    <img src="assets/pdp-1.jpg" alt="Dream Stack, limited time offer" loading="lazy">
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare">
+  <div class="container">
+    <h2 class="h2 center" data-reveal="chars">
+      <span class="ln"><span>The new standard</span></span>
+      <span class="ln ln-pink"><span>for iced coffee</span></span>
+    </h2>
+    <p class="lede center" data-reveal>We don't compete on caffeine. We compete on meaning. (And we still beat them on the coffee.)</p>
+
+    <div class="cmp" data-reveal="cmp" role="table" aria-label="DreamBrew compared with coffee shops, budget cans and energy drinks">
+      <div class="cmp-col-hl" aria-hidden="true"></div>
+      <div class="cmp-row cmp-head" role="row">
+        <span role="columnheader"><span class="sr">Feature</span></span>
+        <span role="columnheader" class="cmp-brand"><img src="assets/dreambrew-wordmark-stacked.png" alt="DreamBrew"></span>
+        <span role="columnheader">Coffee shop</span>
+        <span role="columnheader">Budget cans</span>
+        <span role="columnheader">Energy drink</span>
+      </div>
+      <div class="cmp-body">
+        <div class="cmp-row" role="row"><span role="rowheader">Real coffee taste</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-q" role="img" aria-label="Sometimes">?</span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Balanced sweetness</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-q" role="img" aria-label="Sometimes">?</span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Creamy texture</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">No bitter aftertaste</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-q" role="img" aria-label="Sometimes">?</span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Fridge-ready</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Purpose in every can</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Funds dreams</span><span role="cell"><span class="mk mk-y" role="img" aria-label="Yes"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span><span role="cell"><span class="mk mk-n" role="img" aria-label="No"><svg viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/></svg></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA: giant letters converge as you arrive -->
+<section class="cta x-cta">
+  <div class="wordmark-band" aria-hidden="true"><img src="assets/big-can.png" alt=""></div>
+  <div class="container">
+    <h2 class="converge" id="converge" aria-label="Try DreamBrew">Try DreamBrew</h2>
+  </div>
+  <div class="container cta-grid">
+    <div class="cta-media" data-reveal="mask"><img src="assets/promo-dsc03159.jpg" alt="Customer enjoying DreamBrew" loading="lazy"></div>
+    <div class="cta-copy" data-stagger>
+      <h3 class="cta-sub" data-reveal>&amp; help fund a dream today</h3>
+      <p data-reveal>When you try DreamBrew today, 10% of profits go to funding people's dreams, and you get a new go-to coffee that tastes delicious and feels good.</p>
+      <a class="btn btn-yellow magnetic" href="#shop" data-reveal data-cursor="Shop"><span>Try DreamBrew</span><svg class="ic-arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container faq-inner">
+    <h2 class="h2 center" data-reveal="chars"><span class="ln"><span>Frequently asked</span></span><span class="ln ln-pink"><span>questions</span></span></h2>
+    <div class="faq-list" data-stagger>
+      <div class="qa" data-reveal>
+        <h3><button type="button" aria-expanded="false" aria-controls="qa1" id="qa1b">How does DreamBrew fund dreams?<span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="qa-panel" id="qa1" role="region" aria-labelledby="qa1b"><div><p>We give a minimum of 10% of profits to directly fund people's dreams, and we've already given away over half a million pounds through the Dream Fund. The other 90% goes into free resources, tools and education to help you work towards your own goals and get going.</p></div></div>
+      </div>
+      <div class="qa" data-reveal>
+        <h3><button type="button" aria-expanded="false" aria-controls="qa2" id="qa2b">What's the difference between Purpose and Focus?<span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="qa-panel" id="qa2" role="region" aria-labelledby="qa2b"><div><p>Both share the same real Robusta + whole milk café base, smooth, creamy, 250ml per can. Purpose has 125mg caffeine. Focus has the same base with Lion's Mane mushroom extract and Green Tea extract added, plus a touch more caffeine (150mg). Caffeine contributes to alertness and improved concentration when consumed at 75mg+ per serving, and both cans clear that comfortably.</p></div></div>
+      </div>
+      <div class="qa" data-reveal>
+        <h3><button type="button" aria-expanded="false" aria-controls="qa3" id="qa3b">Can I cancel my subscription anytime?<span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="qa-panel" id="qa3" role="region" aria-labelledby="qa3b"><div><p>Yes. Open Account from the top of this page, sign in with the email you used at checkout, then select Manage subscription. Choose Cancel Subscription and confirm. You can also open the subscription portal directly to pause, skip or cancel.</p></div></div>
+      </div>
+      <div class="qa" data-reveal>
+        <h3><button type="button" aria-expanded="false" aria-controls="qa4" id="qa4b">Where do you ship and how fast?<span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="qa-panel" id="qa4" role="region" aria-labelledby="qa4b"><div><p>UK only. Orders are delivered in 3–5 working days.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer x-footer">
+  <div class="container footer-top">
+    <div class="join" data-stagger>
+      <h2 data-reveal>Join the DreamBrew list</h2>
+      <p data-reveal>Behind-the-scenes updates, dreamers' stories and first access to events.</p>
+      <form class="join-form" id="joinForm" novalidate data-reveal>
+        <label class="sr" for="joinEmail">Email address</label>
+        <input id="joinEmail" name="email" type="email" autocomplete="email" placeholder="Your email" required maxlength="254">
+        <button class="btn btn-primary" type="submit">Join</button>
+        <p class="form-msg" id="joinMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <nav aria-label="Footer">
+      <a href="#" data-demo="account">Account</a>
+      <a href="#faq">Every way to get help</a>
+      <a href="#" data-demo="terms">Terms of Service</a>
+      <a href="#" data-demo="privacy">Privacy Policy</a>
+    </nav>
+    <p>Redesign concept. The DreamBrew name, logo, photos and videos belong to DreamBrew; this page is not affiliated with or run by them.</p>
+  </div>
+  <div class="footer-giant" aria-hidden="true"><img src="assets/big-can.png" alt=""></div>
+</footer>
+
+<div class="order-bar" id="orderBar">
+  <div class="order-bar-meta"><span>🔥 Limited first batch</span><span>💚 Backs a founder</span></div>
+  <a class="btn btn-primary" href="#shop"><span>Order now</span><svg class="ic-arrow"><use href="#i-arrow"/></svg></a>
+</div>
+
+<dialog class="modal" id="nutriModal" aria-labelledby="nutriTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <h2 id="nutriTitle">Purpose Coffee nutrition</h2>
+    <img id="nutriImg" src="assets/nutri-purpose.png" alt="DreamBrew Purpose Coffee printed nutrition label">
+  </div>
+</dialog>
+
+<div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+</body>
+</html>
